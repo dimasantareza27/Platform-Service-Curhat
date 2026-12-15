@@ -39,13 +39,29 @@ public class ServisCurhat {
         return false;
     }
 
+    public static List<Post> getPostList() {
+        return postList;
+    }
+
+    public static boolean deletePost(Long id) {
+        Post post = getPostById(id);
+        return post != null && postList.remove(post);
+    }
+
+    public static void seedContoh() {
+        if (!postList.isEmpty()) {
+            return;
+        }
+        createPost("Progres tugas akhir rasanya stuck, butuh motivasi.", "🌧️ Butuh Masukan", "PenjelajahMalam");
+        createPost("Terima kasih ke barista cafe kampus yang ramah hari ini!", "☕ Sekadar Luapan", "PemikirSendu");
+        createPost("Bingung bagi waktu antara kuliah dan kerja part-time.", "🌧️ Butuh Masukan", "AnakRantau", "Akademik");
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
-        createPost("Progres tugas akhir rasanya stuck, butuh motivasi.", "🌧️ Butuh Masukan", "PenjelajahMalam");
-        createPost("Terima kasih ke barista cafe kampus yang ramah hari ini!", "☕ Sekadar Luapan", "PemikirSendu");
-        createPost("Bingung bagi waktu antara kuliah dan kerja part-time.", "🌧️ Butuh Masukan", "AnakRantau", "Akademik");
+        seedContoh();
 
         System.out.println("=== APLIKASI PLATFORM CURHAT (RUANG DENGAR) ===");
 

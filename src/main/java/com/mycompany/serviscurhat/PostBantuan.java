@@ -1,6 +1,8 @@
 package com.mycompany.serviscurhat;
 
 public class PostBantuan extends Post {
+    private static final long serialVersionUID = 1L;
+
     private String kategori;
 
     public PostBantuan(Long id, String content, String mood, String nickname, String kategori) {

@@ -1,8 +1,11 @@
 package com.mycompany.serviscurhat;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public abstract class Post {
+public abstract class Post implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private Long id;
     private String content;
     private String mood;
